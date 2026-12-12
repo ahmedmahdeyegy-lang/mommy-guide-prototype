@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF7F6">
+<title>مامي جايد — نموذج أولي | Mommy Guide prototype</title>
+<meta name="description" content="نموذج أولي تفاعلي لتطبيق مامي جايد للرعاية عن بُعد في الحمل، أُعدّ لأغراض التقديم لزمالة المعلوماتية الصحية. ليس منتجًا طبيًا.">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#FBF7F6; --ink:#2B2430; --muted:#6E6478; --rose:#C24E79; --rose-d:#A23A60;
+  --blush:#FBEBF1; --teal:#2F7E75; --mint:#E9F4F1; --card:#fff; --line:#EEE4E7;
+  --warn:#8F3517; --warnbg:#FCEFE9; --ok:#1F5C55; --okbg:#E9F4F1;
+  --shadow:0 6px 24px rgba(80,50,70,.08);
+}
+html,body{margin:0;padding:0}
+body{background:#F3EDEE;font-family:"Segoe UI",Tahoma,system-ui,-apple-system,"Noto Naskh Arabic",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6}
+@media(min-width:600px){body{background:radial-gradient(1100px 560px at 50% -8%,#F8E9EE,#EFE9EC 55%,#E7E3E8)}}
+.phone{position:relative;max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);box-shadow:var(--shadow);padding-bottom:92px;overflow-x:hidden}
+@media(min-width:600px){.phone{margin:24px auto;min-height:calc(100vh - 48px);border-radius:26px;overflow:hidden}}
+.wrap{padding:0 18px}
+a{color:var(--rose-d)}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:11px 16px;background:rgba(251,247,246,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:.2px}
+.top .spacer{flex:1}
+.top .role{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--blush);color:var(--rose-d);white-space:nowrap}
+.back{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:16px;color:var(--ink);cursor:pointer;text-decoration:none;flex:0 0 auto}
+/* type */
+.h1{font-size:23px;font-weight:800;margin:0 0 6px;line-height:1.35}
+.h2{font-size:15.5px;font-weight:800;margin:20px 0 9px}
+.h3{font-size:13.5px;font-weight:800;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13.5px;line-height:1.8;margin:0}
+.tiny{font-size:11.5px;color:var(--muted);line-height:1.75;margin:0}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 2px 10px rgba(80,50,70,.04)}
+.card+.card{margin-top:10px}
+.card.flat{box-shadow:none}
+.card.pink{background:linear-gradient(150deg,#FDF0F5,#F8EEF6);border-color:#F2DCE6}
+.card.teal{background:linear-gradient(150deg,#ECF6F3,#EFF6F2);border-color:#D6E8E3}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:12px 18px;border-radius:15px;border:1px solid transparent;font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;color:#fff;background:var(--rose);transition:.15s;line-height:1.3}
+.btn:active{transform:scale(.985)}
+.btn.block{display:flex;width:100%}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.soft{background:var(--blush);color:var(--rose-d)}
+.btn.warn{background:#B8441F}
+.btn.teal{background:var(--teal)}
+.btn.sm{min-height:36px;padding:8px 13px;font-size:12.5px;border-radius:11px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap}
+.btn-row .btn{flex:1 1 auto}
+/* forms */
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.input,select,textarea{width:100%;padding:12px 14px;border:1px solid #E6DBDF;border-radius:14px;font:inherit;font-size:14px;background:#fff;color:inherit}
+.input:focus,select:focus,textarea:focus{outline:2px solid #EFC7D6;outline-offset:1px;border-color:#E7B9CB}
+textarea{min-height:92px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+/* chips */
+.pill-row{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid #E6DBDF;background:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer}
+.chip.on{background:var(--rose);border-color:var(--rose);color:#fff;font-weight:700}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--blush);color:var(--rose-d);white-space:nowrap}
+.tag.teal{background:var(--mint);color:var(--ok)}
+.tag.warn{background:var(--warnbg);color:var(--warn)}
+.tag.grey{background:#F1ECEE;color:var(--muted)}
+/* tabs */
+.tabs{display:flex;gap:5px;overflow-x:auto;padding:4px;background:#F4EDF0;border-radius:999px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:0;background:transparent;padding:9px 13px;border-radius:999px;font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button.on{background:#fff;color:var(--rose-d);font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+/* alerts */
+.alert{border-radius:17px;padding:13px 14px;display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.7}
+.alert .ai{font-size:17px;line-height:1.2}
+.alert.warn{background:var(--warnbg);border:1px solid #F3D3C5;color:#7A2C13}
+.alert.ok{background:var(--okbg);border:1px solid #CDE5DF;color:#1F5C55}
+.alert.info{background:#F4F0F7;border:1px solid #E3DAEA;color:#4A3D57}
+/* prototype banner */
+.proto{background:linear-gradient(135deg,#FCE7EF,#F1EBF8);border:1px solid #F0D3E0;border-radius:18px;padding:14px 15px}
+.proto .badge-p{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.4px;background:#fff;color:var(--rose-d);border:1px solid #EFD3E0;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.proto p{margin:0;font-size:12.5px;line-height:1.8;color:#5B4A57}
+/* rows */
+.row{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .grow{flex:1;min-width:0}
+.row .t{font-size:13.5px;font-weight:700;margin:0}
+.row .s{font-size:11.5px;color:var(--muted);margin:2px 0 0}
+/* switch */
+.sw{position:relative;width:44px;height:26px;flex:0 0 auto}
+.sw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw span{position:absolute;inset:0;background:#E3D9DE;border-radius:99px;transition:.18s;pointer-events:none}
+.sw span::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.18s;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.sw input:checked+span{background:var(--rose)}
+.sw input:checked+span::after{transform:translateX(-18px)}
+/* tiles */
+.tile{background:#fff;border:1px solid var(--line);border-radius:17px;padding:13px 10px;text-align:center;text-decoration:none;color:inherit;display:block}
+.tile .ico{font-size:19px;display:block;margin-bottom:5px}
+.tile .lb{font-size:11.5px;font-weight:700;line-height:1.4}
+/* nav */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:7px 4px 9px;z-index:30}
+@media(min-width:600px){.nav{position:sticky;margin:0 auto}}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--muted);font-size:10.5px;font-weight:700;padding:3px 0}
+.nav a .ni{font-size:17px;line-height:1}
+.nav a.on{color:var(--rose)}
+/* misc */
+.foot{text-align:center;font-size:11px;color:#8A8091;padding:22px 20px 6px;line-height:1.8}
+.foot b{color:#6E6478}
+.hr{height:1px;background:var(--line);margin:14px 0;border:0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 12px;text-align:center}
+.kpi .v{font-size:19px;font-weight:800;line-height:1.2}
+.kpi .k{font-size:10.5px;color:var(--muted);margin-top:2px}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th,.tbl td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.tbl th{font-size:11px;color:var(--muted);font-weight:700}
+.tbl tr:last-child td{border-bottom:0}
+.steps{display:flex;gap:5px;margin:0 0 16px}
+.steps i{height:4px;flex:1;border-radius:99px;background:#EDE2E6}
+.steps i.on{background:var(--rose)}
+.list-q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:9px}
+.list-q .q{font-size:13px;font-weight:700;margin:0 0 4px}
+.ans{background:var(--mint);border-radius:12px;padding:9px 11px;font-size:12px;line-height:1.7;color:#265A54;margin-top:8px}
+.video{background:#20303A;border-radius:18px;aspect-ratio:4/3;display:grid;place-items:center;color:#DDE7EA;font-size:12.5px;text-align:center;padding:16px}
+.video .cam{width:54px;height:54px;border-radius:50%;background:#33474F;display:grid;place-items:center;font-size:22px;margin:0 auto 10px}
+.big-count{font-size:44px;font-weight:800;text-align:center;line-height:1;color:var(--rose-d)}
+.big-btn{width:112px;height:112px;border-radius:50%;border:0;background:var(--rose);color:#fff;font:inherit;font-size:14px;font-weight:800;box-shadow:0 8px 22px rgba(194,78,121,.32);cursor:pointer;display:block;margin:14px auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <header class="top">
+    <a class="back" href="#/" aria-label="الرئيسية">‹</a>
+    <div class="brand">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7.5-4.7-7.5-10A4.5 4.5 0 0 1 12 7.6 4.5 4.5 0 0 1 19.5 11c0 5.3-7.5 10-7.5 10z" fill="#C24E79" opacity=".18"/><path d="M12 21s-7.5-4.7-7.5-10A4.5 4.5 0 0 1 12 7.6 4.5 4.5 0 0 1 19.5 11c0 5.3-7.5 10-7.5 10z" stroke="#C24E79" stroke-width="1.6"/><circle cx="12" cy="11.4" r="1.7" fill="#C24E79"/></svg>
+      <span>مامي جايد</span>
+    </div>
+    <div class="spacer"></div>
+    <span class="role" id="roleChip">نموذج أولي</span>
+  </header>
+  <main id="app"></main>
+  <footer class="foot" id="foot"></footer>
+</div>
+<nav class="nav" id="nav" aria-label="التنقل"></nav>
+<script>
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const TODAY = new Date(); TODAY.setHours(0, 0, 0, 0);
+const MS = 86400000;
+const AR_M = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const AR_D = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const daysAgo = n => iso(new Date(TODAY.getTime() - n * MS));
+const daysAhead = n => iso(new Date(TODAY.getTime() + n * MS));
+function fmtDate(s) { if (!s) return '—'; const d = new Date(s + 'T00:00:00'); return d.getDate() + ' ' + AR_M[d.getMonth()] + ' ' + d.getFullYear(); }
+function fmtShort(s) { if (!s) return '—'; const d = new Date(s + 'T00:00:00'); return d.getDate() + ' ' + AR_M[d.getMonth()]; }
+const diffDays = (a, b) => Math.round((new Date(a + 'T00:00:00') - new Date(b + 'T00:00:00')) / MS);
+
+/* ---------- demo state (session only, no storage) ---------- */
+const S = {
+  view: 'patient',
+  regStep: 1,
+  phone: '',
+  name: 'سارة محمد',
+  age: 29,
+  lmp: daysAgo(88),
+  edd: null,
+  conditions: ['لا شيء'],
+  signedIn: false,
+  ddBranch: null,
+  ddValue: '',
+  tab: 'vitals',
+  bp: [
+    { date: daysAgo(41), sys: 108, dia: 68 },
+    { date: daysAgo(27), sys: 112, dia: 70 },
+    { date: daysAgo(13), sys: 118, dia: 74 },
+    { date: daysAgo(4), sys: 121, dia: 76 }
+  ],
+  hr: [{ date: daysAgo(41), v: 78 }, { date: daysAgo(27), v: 82 }, { date: daysAgo(13), v: 80 }, { date: daysAgo(4), v: 84 }],
+  weight: [{ date: daysAgo(41), v: 62.4 }, { date: daysAgo(27), v: 63.1 }, { date: daysAgo(13), v: 64.0 }, { date: daysAgo(4), v: 64.6 }],
+  glucose: [{ date: daysAgo(20), v: 92 }, { date: daysAgo(12), v: 104 }, { date: daysAgo(5), v: 97 }],
+  symptoms: [{ date: daysAgo(6), items: ['غثيان'], sev: 'خفيف' }],
+  kickSessions: [{ date: daysAgo(2), count: 10, mins: 42 }],
+  contractions: [],
+  contStart: null,
+  alert: null,
+  alarmsChecked: false,
+  rem: [
+    { id: 1, type: 'موعد', title: 'متابعة الحمل — عيادة النساء', when: daysAhead(6) + ' 11:00', on: true },
+    { id: 2, type: 'دواء', title: 'حمض الفوليك (حسب وصف الطبيب)', when: 'يوميًا 9:00 ص', on: true },
+    { id: 3, type: 'دواء', title: 'الحديد (حسب وصف الطبيب)', when: 'يوميًا 9:00 م', on: true },
+    { id: 4, type: 'فحص', title: 'تحليل سكر الحمل', when: fmtShort(daysAhead(20)) + ' — صائم', on: true },
+    { id: 5, type: 'فحص', title: 'سونار الثلث الثاني', when: fmtShort(daysAhead(34)), on: false }
+  ],
+  posts: [
+    { id: 1, q: 'هل الدوخة الصباحية طبيعية في الشهر الثالث؟', who: 'أم في الثلث الأول', ans: 'الدوخة من الأعراض الشائعة في الثلث الأول. اذكريها لطبيبك في الزيارة القادمة، ولو تكرّرت مع إغماء أو نزيف فالتواصل مع العيادة يكون أسرع.', expert: 'فريق التمريض — رد تعليمي عام' },
+    { id: 2, q: 'إيه أفضل وضعية نوم في الشهر السابع؟', who: 'مجموعة الحمل عالي الخطورة', ans: 'النوم على الجانب مع وسادة بين الركبتين هو الوضع الأكثر راحة في الثلث الثالث. أي إحساس بضيق نفس يستدعي استشارة الطبيب.', expert: 'د. منى — نساء وتوليد (رد تجريبي)' }
+  ],
+  postPending: false,
+  consult: null,
+  note: '',
+  report: null,
+  docStage: 'login',
+  docPapers: null,
+  filterTri: 'الكل',
+  filterQ: '',
+  sortBy: 'edd',
+  openPatient: null
+};
+if (!S.edd) { const d = new Date(S.lmp + 'T00:00:00'); d.setDate(d.getDate() + 280); S.edd = iso(d); }
+
+/* ---------- pregnancy math ---------- */
+const gaDays = edd => Math.max(0, Math.min(294, 280 - diffDays(edd, iso(TODAY))));
+const weekOf = edd => Math.floor(gaDays(edd) / 7);
+const triOf = w => (w < 14 ? 1 : w < 28 ? 2 : 3);
+const triName = w => (w < 14 ? 'الثلث الأول' : w < 28 ? 'الثلث الثاني' : 'الثلث الثالث');
+function eddFromLmp(lmp) { const d = new Date(lmp + 'T00:00:00'); d.setDate(d.getDate() + 280); return iso(d); }
+function eddFromConception(c) { const d = new Date(c + 'T00:00:00'); d.setDate(d.getDate() + 266); return iso(d); }
+function eddFromGa(w, d2) { const d = new Date(TODAY.getTime()); d.setDate(d.getDate() + (280 - (w * 7 + (d2 || 0)))); return iso(d); }
+
+/* ---------- charts ---------- */
+function chart(series, opt = {}) {
+  const all = series.flatMap(s => s.pts.map(p => p.v));
+  if (!all.length) return '<p class="tiny">لا توجد قراءات بعد — سجّلي أول قراءة.</p>';
+  const H = opt.h || 140, W = 320;
+  const lo = opt.min != null ? opt.min : Math.min(...all), hi = opt.max != null ? opt.max : Math.max(...all);
+  const padY = (hi - lo) * 0.2 || 2, y0 = lo - padY, y1 = hi + padY;
+  const n = Math.max(...series.map(s => s.pts.length));
+  const X = i => (n === 1 ? W / 2 : 16 + (W - 32) * i / (n - 1));
+  const Y = v => H - 16 - (H - 30) * (v - y0) / (y1 - y0);
+  let grid = '';
+  for (let k = 0; k <= 2; k++) { const yy = 14 + (H - 30) * k / 2; grid += `<line x1="10" y1="${yy}" x2="${W - 10}" y2="${yy}" stroke="#EEE4E7" stroke-width="1"/>`; }
+  let body = '';
+  series.forEach((s, si) => {
+    const pts = s.pts.map((p, i) => `${X(i)},${Y(p.v)}`).join(' ');
+    if (s.area) body += `<polygon points="16,${H - 16} ${pts} ${X(s.pts.length - 1)},${H - 16}" fill="${s.color}" opacity=".10"/>`;
+    body += `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    s.pts.forEach((p, i) => { body += `<circle cx="${X(i)}" cy="${Y(p.v)}" r="${si === 0 ? 3.6 : 2.8}" fill="#fff" stroke="${s.color}" stroke-width="2"/>`; });
+    const last = s.pts[s.pts.length - 1];
+    body += `<text x="${X(s.pts.length - 1)}" y="${Y(last.v) - 9}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${s.color}">${last.v}</text>`;
+  });
+  const first = series[0].pts[0], lastP = series[0].pts[series[0].pts.length - 1];
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="رسم بياني للقراءات">${grid}${body}
+  <text x="${W - 12}" y="${H - 2}" text-anchor="end" font-size="9.5" fill="#8A8091">${fmtShort(first.date)}</text>
+  <text x="12" y="${H - 2}" text-anchor="start" font-size="9.5" fill="#8A8091">${fmtShort(lastP.date)}</text></svg>`;
+}
+
+/* ---------- shell pieces ---------- */
+const FOOT = `<b>نموذج أولي</b> — أُعدّ لأغراض التقديم لزمالة المعلوماتية الصحية (Egyptian Fellowship of Health Informatics). ليس منتجًا طبيًا، ولا يقدّم تشخيصًا أو علاجًا، وكل البيانات والأسماء هنا تجريبية.`;
+const NAV = [
+  { h: '/home', i: '⌂', l: 'الرئيسية' },
+  { h: '/track', i: '⌁', l: 'المتابعة' },
+  { h: '/reminders', i: '◔', l: 'المواعيد' },
+  { h: '/community', i: '☺', l: 'المجتمع' },
+  { h: '/more', i: '⋯', l: 'المزيد' }
+];
+function navHTML(path) {
+  if (path.startsWith('/doctor')) return '';
+  return NAV.map(n => `<a href="#${n.h}" class="${path === n.h || (n.h !== '/home' && path.startsWith(n.h)) ? 'on' : ''}"><span class="ni" aria-hidden="true">${n.i}</span><span>${n.l}</span></a>`).join('');
+}
+function protoBanner(compact) {
+  return `<div class="proto"><span class="badge-p">◆ نموذج أولي — Prototype</span>
+  <p>${compact
+      ? 'نموذج أولي لأغراض التقديم لزمالة المعلوماتية الصحية. ليس منتجًا طبيًا، وكل البيانات تجريبية.'
+      : 'هذا الموقع نموذج أوّلي تفاعلي (Prototype) لعرض تدفقات تطبيق «مامي جايد» كما وردت في تقرير مشروع الزمالة، وأُعدّ لأغراض التقديم لزمالة المعلوماتية الصحية. ليس منتجًا طبيًا، ولا يقدّم رعاية أو تشخيصًا أو نصيحة طبية، ولا يحتوي على بيانات مرضى حقيقية — كل الأسماء والقراءات هنا تجريبية.'}</p></div>`;
+}
+function header(title, sub, back) {
+  return `<div class="wrap" style="padding-top:16px">
+    ${back ? `<a class="back" href="#${back}" style="margin-bottom:12px" aria-label="رجوع">›</a>` : ''}
+    <h1 class="h1">${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}</div>`;
+}
+
+/* ---------- router ---------- */
+function render() {
+  const path = (location.hash.replace(/^#/, '') || '/').split('?')[0];
+  const app = $('#app');
+  let html = '', role = 'نموذج أولي';
+  const map = {
+    '/': () => landing(),
+    '/register': () => register(),
+    '/signin': () => signin(),
+    '/due-date': () => dueDate(),
+    '/home': () => home(),
+    '/track': () => track(),
+    '/alarms': () => alarms(),
+    '/reminders': () => reminders(),
+    '/community': () => community(),
+    '/consult': () => consult(),
+    '/learn': () => learn(),
+    '/plan': () => plan(),
+    '/emergency': () => emergency(),
+    '/more': () => more(),
+    '/map': () => sitemap(),
+    '/doctor': () => doctorLogin(),
+    '/doctor/patients': () => doctorPatients(),
+    '/doctor/patient': () => doctorPatient(),
+    '/doctor/consult': () => doctorConsult(),
+    '/doctor/followup': () => doctorFollowup()
+  };
+  const fn = map[path] || landing;
+  html = fn();
+  if (path.startsWith('/doctor')) role = 'بوابة مقدم الرعاية';
+  else if (path === '/') role = 'نموذج أولي';
+  else role = 'واجهة الحامل';
+  app.innerHTML = html;
+  $('#nav').innerHTML = navHTML(path);
+  $('#roleChip').textContent = role;
+  $('#foot').innerHTML = FOOT;
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', render);
+const go = h => { location.hash = '#' + h; };
+/* ================= PATIENT SCREENS ================= */
+function landing() {
+  return `<div class="wrap" style="padding-top:18px">
+    <div style="text-align:center;padding:8px 0 16px">
+      <div style="width:74px;height:74px;border-radius:24px;background:linear-gradient(150deg,#FCE7EF,#EFE6F7);display:grid;place-items:center;margin:0 auto 12px;border:1px solid #F0D6E2">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7.5-4.7-7.5-10A4.5 4.5 0 0 1 12 7.6 4.5 4.5 0 0 1 19.5 11c0 5.3-7.5 10-7.5 10z" fill="#C24E79" opacity=".2"/><path d="M12 21s-7.5-4.7-7.5-10A4.5 4.5 0 0 1 12 7.6 4.5 4.5 0 0 1 19.5 11c0 5.3-7.5 10-7.5 10z" stroke="#C24E79" stroke-width="1.5"/><circle cx="12" cy="11.4" r="1.8" fill="#C24E79"/></svg>
+      </div>
+      <h1 class="h1" style="font-size:26px">مامي جايد</h1>
+      <p class="sub" style="max-width:320px;margin:0 auto">رعاية حمل عن بُعد: متابعة مستمرة للعلامات الحيوية، تواصل مع مقدم الرعاية، ومجتمع داعم — في تطبيق واحد.</p>
+    </div>
+    ${protoBanner()}
+    <div style="height:14px"></div>
+    <a class="btn block" href="#/register">ابدئي الجولة كحامل ›</a>
+    <div style="height:9px"></div>
+    <div class="grid2">
+      <a class="btn ghost" href="#/map">خريطة النموذج</a>
+      <a class="btn ghost" href="#/doctor">بوابة الطبيب</a>
+    </div>
+    <h2 class="h2">ما الذي يغطيه النموذج؟</h2>
+    <div class="pill-row">
+      ${['تسجيل الحساب', 'تقدير موعد الولادة', 'متابعة العلامات الحيوية', 'الإنذارات الحرجة', 'التذكيرات', 'المجتمع والدعم', 'استشارة عن بُعد', 'لوحة الطبيب', 'مراجعة السجل', 'تقارير المتابعة'].map(t => `<span class="tag grey">${t}</span>`).join('')}
+    </div>
+    <h2 class="h2">كيف تستخدمين النموذج؟</h2>
+    <div class="card flat">
+      <div class="row"><span class="tag">1</span><div class="grow"><p class="t">سجّلي حسابًا تجريبيًا</p><p class="s">أي رقم موبايل — لا يتم إرسال شيء.</p></div></div>
+      <div class="row"><span class="tag">2</span><div class="grow"><p class="t">حدّدي موعد الولادة المتوقع</p><p class="s">بالموعد، أو آخر دورة، أو تاريخ التلقيح، أو تقرير السونار.</p></div></div>
+      <div class="row"><span class="tag">3</span><div class="grow"><p class="t">سجّلي قراءة ضغط عالية</p><p class="s">لترى كيف يعمل الإنذار وإشعار الطبيب.</p></div></div>
+      <div class="row"><span class="tag">4</span><div class="grow"><p class="t">ادخلي بوابة الطبيب</p><p class="s">قائمة المريضات، السجل، الاستشارة، وتقرير التقدّم.</p></div></div>
+    </div>
+    <p class="tiny" style="margin-top:14px">النموذج ثابت بالكامل (بدون خادم أو حسابات حقيقية) ويعمل داخل متصفح الموبايل.</p>
+  </div>`;
+}
+
+function register() {
+  const step = S.regStep;
+  let body = '';
+  if (step === 1) {
+    body = `
+      <div class="card">
+        <div class="field"><label for="ph">رقم الموبايل أو البريد الإلكتروني</label>
+        <input class="input" id="ph" inputmode="tel" placeholder="01xxxxxxxxx" value="${esc(S.phone)}"></div>
+        <p class="tiny">التعريف أولًا، ثم يُسأل المستخدم: هل أنت مسجّل بالفعل؟</p>
+      </div>
+      <div style="height:12px"></div>
+      <form data-form="reg1"><button class="btn block" type="submit">متابعة</button></form>`;
+  } else if (step === 2) {
+    body = `
+      <div class="alert info"><span class="ai">؟</span><div><b>هل أنت مسجّلة بالفعل؟</b><br>اختاري «تسجيل الدخول» لو لديك حساب، أو «حساب جديد» لإنشاء اسم مستخدم وكلمة مرور.</div></div>
+      <div style="height:12px"></div>
+      <div class="btn-row"><a class="btn ghost" href="#/signin">نعم — تسجيل الدخول</a><button class="btn" data-act="newAccount">لا — حساب جديد</button></div>
+      <p class="tiny" style="margin-top:10px">رقم التعريف المسجَّل: ${esc(S.phone || '—')}</p>`;
+  } else if (step === 3) {
+    body = `
+      <form data-form="reg3">
+        <div class="card">
+          <div class="field"><label for="un">اسم المستخدم</label><input class="input" id="un" placeholder="sara_m" value="${esc(S.username || '')}"></div>
+          <div class="field"><label for="pw">كلمة المرور</label><input class="input" id="pw" type="password" placeholder="••••••••"></div>
+          <div class="field" style="margin-bottom:0"><label for="pw2">تأكيد كلمة المرور</label><input class="input" id="pw2" type="password" placeholder="••••••••"></div>
+        </div>
+        <div style="height:12px"></div>
+        <button class="btn block" type="submit">التالي: بيانات أساسية</button>
+      </form>`;
+  } else {
+    body = `
+      <form data-form="reg4">
+        <div class="card">
+          <div class="grid2">
+            <div class="field"><label for="nm">الاسم</label><input class="input" id="nm" value="${esc(S.name)}"></div>
+            <div class="field"><label for="ag">السن</label><input class="input" id="ag" type="number" value="${S.age}"></div>
+          </div>
+          <div class="field"><label for="lm">أول يوم لآخر دورة شهرية</label><input class="input" id="lm" type="date" value="${S.lmp}"></div>
+          <div class="field" style="margin-bottom:6px"><label>حالات صحية قد تؤثر على الحمل</label>
+            <div class="pill-row" id="condRow">
+              ${['لا شيء', 'ارتفاع ضغط الدم', 'سكري', 'أنيميا', 'حمل سابق عالي الخطورة'].map(c => `<button type="button" class="chip ${S.conditions.includes(c) ? 'on' : ''}" data-act="cond" data-v="${c}">${c}</button>`).join('')}
+            </div>
+          </div>
+        </div>
+        <div style="height:12px"></div>
+        <button class="btn block" type="submit">إنشاء الحساب</button>
+        <p class="tiny" style="margin-top:10px">بيانات تجريبية — لا تُرسل إلى أي جهة.</p>
+      </form>`;
+  }
+  const steps = `<div class="steps">${[1, 2, 3, 4].map(i => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>`;
+  return header('إنشاء حساب', 'خطوة ' + step + ' من 4') + `<div class="wrap">${steps}${body}</div>`;
+}
+
+function signin() {
+  return header('تسجيل الدخول', 'للمستخدمات المسجّلات بالفعل') + `<div class="wrap">
+    <form data-form="signin">
+      <div class="card">
+        <div class="field"><label for="sph">رقم الموبايل</label><input class="input" id="sph" value="${esc(S.phone || '')}" placeholder="01xxxxxxxxx"></div>
+        <div class="field" style="margin-bottom:0"><label for="spw">كلمة المرور</label><input class="input" id="spw" type="password" placeholder="••••••••"></div>
+      </div>
+      <div style="height:12px"></div>
+      <button class="btn block" type="submit">دخول</button>
+    </form>
+    <p class="tiny" style="margin-top:12px">النموذج لا يتحقّق من كلمة المرور — أي إدخال يفتح الحساب التجريبي.</p>
+  </div>`;
+}
+
+function dueDate() {
+  let body = '';
+  const b = S.ddBranch;
+  if (!b) {
+    body = `<div class="alert info"><span class="ai">1</span><div><b>هل تعرفين موعد الولادة المتوقع؟</b></div></div>
+    <div style="height:12px"></div>
+    <div class="btn-row"><button class="btn" data-act="dd" data-v="known">نعم، أعرفه</button><button class="btn ghost" data-act="dd" data-v="lmp">لا</button></div>`;
+  } else if (b === 'known') {
+    body = `<form data-form="ddKnown"><div class="card"><div class="field" style="margin-bottom:0"><label for="eddIn">موعد الولادة المتوقع</label><input class="input" id="eddIn" type="date" value="${S.edd}"></div></div>
+      <div style="height:12px"></div><button class="btn block" type="submit">حفظ</button></form>`;
+  } else if (b === 'lmp') {
+    body = `<form data-form="ddLmp"><div class="card"><p class="sub" style="margin-bottom:10px">هل تعرفين تاريخ أول يوم من آخر دورة شهرية؟</p>
+      <div class="field" style="margin-bottom:0"><label for="lmpIn">تاريخ آخر دورة</label><input class="input" id="lmpIn" type="date" value="${S.lmp}"></div></div>
+      <div style="height:12px"></div><button class="btn block" type="submit">تقدير موعد الولادة</button></form>
+      <div style="height:9px"></div><button class="btn ghost block" data-act="dd" data-v="conception">لا أعرف تاريخ آخر دورة</button>`;
+  } else if (b === 'conception') {
+    body = `<form data-form="ddCon"><div class="card"><p class="sub" style="margin-bottom:10px">هل تعرفين تاريخ حدوث الحمل (تاريخ التلقيح)؟</p>
+      <div class="field" style="margin-bottom:0"><label for="conIn">تاريخ التلقيح</label><input class="input" id="conIn" type="date" value="${daysAgo(74)}"></div></div>
+      <div style="height:12px"></div><button class="btn block" type="submit">تقدير موعد الولادة</button></form>
+      <div style="height:9px"></div><button class="btn ghost block" data-act="dd" data-v="us">لا أعرف — عندي تقرير سونار</button>`;
+  } else {
+    body = `<form data-form="ddUs"><div class="card"><p class="sub" style="margin-bottom:10px">أدخلي عمر الحمل كما ورد في تقرير السونار (راديولوجي) لتقدير موعد الولادة.</p>
+      <div class="grid2"><div class="field"><label for="uw">أسابيع</label><input class="input" id="uw" type="number" min="4" max="40" value="12"></div>
+      <div class="field"><label for="ud">أيام</label><input class="input" id="ud" type="number" min="0" max="6" value="3"></div></div></div>
+      <div style="height:12px"></div><button class="btn block" type="submit">تقدير موعد الولادة</button></form>`;
+  }
+  if (S.ddResult) {
+    body += `<div style="height:14px"></div><div class="card pink">
+      <p class="tiny" style="margin-bottom:4px">تقدير حسابي</p>
+      <p class="h1" style="font-size:20px;margin:0">${fmtDate(S.edd)}</p>
+      <p class="sub" style="margin-top:4px">عمر الحمل اليوم: ${weekOf(S.edd)} أسبوع و${gaDays(S.edd) % 7} يوم — ${triName(weekOf(S.edd))}.</p>
+      <div class="hr"></div><p class="tiny">الحساب تقديري. عند وجود تقرير سونار يختلف عن الحساب، يُعتمد تقرير الطبيب.</p>
+      <div style="height:10px"></div><a class="btn block" href="#/home">متابعة إلى الرئيسية</a></div>`;
+  }
+  return header('موعد الولادة المتوقع', 'أربع طرق لتحديد موعد الولادة، حسب ما تعرفه الحامل') + `<div class="wrap">${body}
+    <div class="hr"></div><p class="tiny">هذا المسار مأخوذ من مخطط «تقدير موعد الولادة» في التقرير (شكل 19): هل تعرفين الموعد؟ ← آخر دورة ← تاريخ التلقيح ← سونار.</p></div>`;
+}
+
+function home() {
+  const w = weekOf(S.edd), d = gaDays(S.edd), left = Math.max(0, diffDays(S.edd, iso(TODAY)));
+  const nextAppt = S.rem.find(r => r.type === 'موعد' && r.on);
+  return `<div class="wrap" style="padding-top:16px">
+    <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:14px">
+      <div style="flex:1"><p class="tiny">أهلًا بك</p><h1 class="h1" style="margin:0">${esc(S.name.split(' ')[0])}</h1></div>
+      <span class="tag teal">حساب تجريبي</span>
+    </div>
+    <div class="card pink">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="flex:1">
+          <p class="tiny">الأسبوع</p>
+          <p style="font-size:34px;font-weight:800;line-height:1;margin:2px 0 4px">${w}</p>
+          <p class="tiny">${triName(w)} · باقي ${left} يومًا</p>
+        </div>
+        <div style="text-align:center">
+          <svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true">
+            <circle cx="38" cy="38" r="32" fill="none" stroke="#F0D8E2" stroke-width="8"/>
+            <circle cx="38" cy="38" r="32" fill="none" stroke="#C24E79" stroke-width="8" stroke-linecap="round"
+              stroke-dasharray="${(2 * Math.PI * 32).toFixed(1)}" stroke-dashoffset="${(2 * Math.PI * 32 * (1 - Math.min(1, d / 280))).toFixed(1)}" transform="rotate(-90 38 38)"/>
+            <text x="38" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="#A23A60">${Math.round(Math.min(100, d / 280 * 100))}%</text>
+          </svg>
+        </div>
+      </div>
+      <div class="hr"></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px"><span class="tiny">موعد الولادة المتوقع</span><b>${fmtDate(S.edd)}</b></div>
+    </div>
+    ${S.alert ? `<div style="height:10px"></div><a href="#/alarms" style="text-decoration:none"><div class="alert warn"><span class="ai">!</span><div><b>${esc(S.alert.title)}</b><br>${esc(S.alert.msg)}<br><span style="text-decoration:underline">عرض الإنذار</span></div></div></a>` : ''}
+    <h2 class="h2">إجراءات سريعة</h2>
+    <div class="grid3">
+      <a class="tile" href="#/track"><span class="ico">♡</span><span class="lb">تسجيل قياس</span></a>
+      <a class="tile" href="#/track"><span class="ico">◎</span><span class="lb">حركة الجنين</span></a>
+      <a class="tile" href="#/track"><span class="ico">≈</span><span class="lb">الانقباضات</span></a>
+      <a class="tile" href="#/consult"><span class="ico">▷</span><span class="lb">استشارة</span></a>
+      <a class="tile" href="#/alarms"><span class="ico">⚑</span><span class="lb">فحص الإنذار</span></a>
+      <a class="tile" href="#/emergency"><span class="ico">✚</span><span class="lb">الطوارئ</span></a>
+    </div>
+    <h2 class="h2">اليوم</h2>
+    <div class="card">
+      ${S.rem.filter(r => r.on).slice(0, 3).map(r => `<div class="row"><span class="tag ${r.type === 'موعد' ? 'teal' : ''}">${r.type}</span><div class="grow"><p class="t">${esc(r.title)}</p><p class="s">${esc(r.when)}</p></div></div>`).join('') || '<p class="tiny">لا تذكيرات مفعّلة.</p>'}
+    </div>
+    ${nextAppt ? `<div style="height:10px"></div><div class="card teal"><p class="tiny">الموعد القادم</p><p class="t" style="font-weight:800;margin:2px 0">${esc(nextAppt.title)}</p><p class="s" style="font-size:12px;color:var(--muted)">${esc(nextAppt.when)}</p></div>` : ''}
+    <h2 class="h2">آخر القراءات</h2>
+    <div class="grid3">
+      <div class="kpi"><div class="v">${S.bp.length ? S.bp[S.bp.length - 1].sys + '/' + S.bp[S.bp.length - 1].dia : '—'}</div><div class="k">ضغط الدم</div></div>
+      <div class="kpi"><div class="v">${S.hr.length ? S.hr[S.hr.length - 1].v : '—'}</div><div class="k">نبض</div></div>
+      <div class="kpi"><div class="v">${S.weight.length ? S.weight[S.weight.length - 1].v : '—'}</div><div class="k">وزن (كجم)</div></div>
+    </div>
+    <div style="height:10px"></div>
+    <div class="card flat"><p class="tiny"><b>نموذج أولي</b> لأغراض التقديم لزمالة المعلوماتية الصحية — ليس منتجًا طبيًا، وكل البيانات والأسماء هنا تجريبية.</p></div>
+  </div>`;
+}
+
+function track() {
+  const t = S.tab;
+  const tabs = [['vitals', 'العلامات الحيوية'], ['symptoms', 'الأعراض'], ['kicks', 'حركة الجنين'], ['contractions', 'الانقباضات'], ['glucose', 'سكر الدم']];
+  let body = '';
+  if (t === 'vitals') {
+    body = `<div class="card">
+      <form data-form="vitals">
+        <div class="grid2">
+          <div class="field"><label for="sys">الضغط الانقباضي</label><input class="input" id="sys" type="number" inputmode="numeric" placeholder="120" value=""></div>
+          <div class="field"><label for="dia">الضغط الانبساطي</label><input class="input" id="dia" type="number" inputmode="numeric" placeholder="80" value=""></div>
+          <div class="field"><label for="hr">النبض</label><input class="input" id="hr" type="number" inputmode="numeric" placeholder="80" value=""></div>
+          <div class="field"><label for="wt">الوزن (كجم)</label><input class="input" id="wt" type="number" step="0.1" placeholder="64.5" value=""></div>
+        </div>
+        <button class="btn block" type="submit">حفظ القراءة</button>
+      </form>
+    </div>
+    <h2 class="h2">ضغط الدم</h2>
+    <div class="card">${chart([{ pts: S.bp.map(r => ({ date: r.date, v: r.sys })), color: '#C24E79' }, { pts: S.bp.map(r => ({ date: r.date, v: r.dia })), color: '#2F7E75' }])}
+      <div class="legend"><span><i style="background:#C24E79"></i>الانقباضي</span><span><i style="background:#2F7E75"></i>الانبساطي</span></div></div>
+    <h2 class="h2">الوزن</h2>
+    <div class="card">${chart([{ pts: S.weight.map(r => ({ date: r.date, v: r.v })), color: '#A23A60', area: true }])}</div>
+    <h2 class="h2">النبض</h2>
+    <div class="card">${chart([{ pts: S.hr.map(r => ({ date: r.date, v: r.v })), color: '#4A3D57' }])}</div>
+    <div style="height:12px"></div>
+    <div class="alert info"><span class="ai">i</span><div><b>ملاحظة من التقرير:</b> الإدخال ثم تمثيل بياني للتقدّم، ثم ملاحظات ونصائح مخصّصة (شكل 20). النطاقات المستخدمة في هذا النموذج تجريبية.</div></div>`;
+  } else if (t === 'symptoms') {
+    body = `<div class="card">
+      <p class="tiny" style="margin-bottom:8px">اختاري الأعراض ثم اضغطي حفظ.</p>
+      <div class="pill-row" id="symRow">${['غثيان', 'إجهاد', 'دوخة', 'صداع', 'تورم القدمين', 'ألم أسفل البطن', 'حرقة معدة', 'قلة نوم'].map(s => `<button type="button" class="chip" data-act="sym" data-v="${s}">${s}</button>`).join('')}</div>
+      <div class="hr"></div>
+      <p class="tiny" style="margin-bottom:6px">الشدة</p>
+      <div class="pill-row" id="sevRow">${['خفيف', 'متوسط', 'شديد'].map(s => `<button type="button" class="chip ${S.sev === s ? 'on' : ''}" data-act="sev" data-v="${s}">${s}</button>`).join('')}</div>
+      <div style="height:12px"></div>
+      <button class="btn block" data-act="saveSym">حفظ الأعراض</button>
+    </div>
+    <h2 class="h2">السجل</h2>
+    <div class="card">${S.symptoms.length ? S.symptoms.slice().reverse().map(s => `<div class="row"><span class="tag ${s.sev === 'شديد' ? 'warn' : ''}">${s.sev}</span><div class="grow"><p class="t">${esc(s.items.join('، '))}</p><p class="s">${fmtShort(s.date)}</p></div></div>`).join('') : '<p class="tiny">لا أعراض مسجّلة.</p>'}</div>
+    <p class="tiny" style="margin-top:10px">السجل يظهر للطبيب في بوابة مقدم الرعاية.</p>`;
+  } else if (t === 'kicks') {
+    body = `<div class="card" style="text-align:center">
+      <p class="tiny">عدّاد حركة الجنين — اضغطي مع كل حركة</p>
+      <div class="big-count" id="kickNum">${S.kickCount || 0}</div>
+      <button class="big-btn" data-act="kick">سجّلي حركة</button>
+      <div class="btn-row"><button class="btn ghost sm" data-act="kickSave">إنهاء الجلسة وحفظها</button><button class="btn ghost sm" data-act="kickReset">تصفير</button></div>
+      <p class="tiny" style="margin-top:10px">المدة: <span id="kickMins">${S.kickMins || 0}</span> دقيقة</p>
+    </div>
+    <h2 class="h2">الجلسات السابقة</h2>
+    <div class="card">${S.kickSessions.length ? S.kickSessions.slice().reverse().map(k => `<div class="row"><span class="tag teal">${k.count} حركة</span><div class="grow"><p class="t">جلسة عدّ</p><p class="s">${fmtShort(k.date)} · ${k.mins} دقيقة</p></div></div>`).join('') : '<p class="tiny">لا جلسات محفوظة.</p>'}</div>`;
+  } else if (t === 'contractions') {
+    body = `<div class="card" style="text-align:center">
+      <p class="tiny">مؤقّت الانقباضات — يُسجّل التكرار والمدة</p>
+      <button class="btn ${S.contStart ? 'warn' : ''} block" data-act="cont">${S.contStart ? 'إيقاف الانقباض' : 'بدء الانقباض'}</button>
+      ${S.contLast ? `<p class="tiny" style="margin-top:10px">آخر انقباض: ${S.contLast} ثانية</p>` : ''}
+    </div>
+    <h2 class="h2">السجل</h2>
+    <div class="card">${S.contractions.length ? S.contractions.slice().reverse().map(c => `<div class="row"><span class="tag">${c.dur} ث</span><div class="grow"><p class="t">انقباض</p><p class="s">${fmtShort(c.date)} · ${c.time}</p></div></div>`).join('') : '<p class="tiny">لا انقباضات مسجّلة.</p>'}</div>
+    <p class="tiny" style="margin-top:10px">في التقرير: تُراجع الانقباضات عند اقتراب الولادة، وتظهر للطبيب مع بيانات أخرى.</p>`;
+  } else {
+    body = `<div class="card">
+      <form data-form="glu">
+        <div class="grid2">
+          <div class="field"><label for="gv">قراءة السكر (mg/dL)</label><input class="input" id="gv" type="number" placeholder="95"></div>
+          <div class="field"><label for="gt">التوقيت</label><select id="gt"><option>صائم</option><option>بعد الأكل</option><option>عشوائي</option></select></div>
+        </div>
+        <button class="btn block" type="submit">حفظ</button>
+      </form>
+    </div>
+    <h2 class="h2">المنحنى</h2>
+    <div class="card">${chart([{ pts: S.glucose.map(r => ({ date: r.date, v: r.v })), color: '#2F7E75', area: true }])}</div>
+    <p class="tiny" style="margin-top:10px">مخصّص لحالات سكري الحمل — الإدخال ومتابعة الجرعات تظهر للطبيب.</p>`;
+  }
+  return header('المتابعة والتسجيل', 'أدخلي بياناتك، شاهدي التقدّم، واحصلي على ملاحظات مخصّصة') +
+    `<div class="wrap"><div class="tabs">${tabs.map(([k, l]) => `<button class="${t === k ? 'on' : ''}" data-act="tab" data-v="${k}">${l}</button>`).join('')}</div><div style="height:14px"></div>${body}</div>`;
+}
+
+function alarms() {
+  const a = S.alert;
+  return header('الإنذارات', 'تُفحص القراءات المُدخلة مقابل الإنذارات الحرجة، ويُرسل التنبيه حسب المرحلة والتاريخ الصحي') + `<div class="wrap">
+    <form data-form="alarmCheck">
+      <div class="card">
+        <p class="tiny" style="margin-bottom:10px">أدخلي بياناتك المحدّثة</p>
+        <div class="grid2">
+          <div class="field"><label for="asys">الضغط الانقباضي</label><input class="input" id="asys" type="number" placeholder="120" value=""></div>
+          <div class="field"><label for="adia">الضغط الانبساطي</label><input class="input" id="adia" type="number" placeholder="80" value=""></div>
+        </div>
+        <div class="field" style="margin-bottom:0"><label for="asym">أعراض مصاحبة</label><select id="asym"><option>لا شيء</option><option>صداع شديد</option><option>زغللة في الرؤية</option><option>تورم مفاجئ</option><option>ألم أعلى البطن</option></select></div>
+      </div>
+      <div style="height:12px"></div>
+      <button class="btn block" type="submit">فحص الإنذارات</button>
+    </form>
+    ${a ? `<div style="height:14px"></div><div class="alert warn"><span class="ai">!</span><div><b>${esc(a.title)}</b><br>${esc(a.msg)}</div></div>
+      <div style="height:10px"></div><div class="card"><p class="tiny">ما حدث في النموذج</p>
+      <div class="row"><span class="tag warn">إنذار</span><div class="grow"><p class="t">تم إرسال تنبيه إلى مقدم الرعاية</p><p class="s">قائمة انتظار العيادة — تجريبي</p></div></div>
+      <div class="row"><span class="tag">سجل</span><div class="grow"><p class="t">أُضيفت القراءة إلى سجلك</p><p class="s">${fmtShort(a.date)}</p></div></div>
+      <div class="row"><span class="tag teal">إرشاد</span><div class="grow"><p class="t">تواصلي مع العيادة أو أقرب مستشفى</p><p class="s">حسب ما ورد في التقرير: تنبيه + إرشاد للخطوة التالية</p></div></div></div>
+      <div style="height:10px"></div><a class="btn block" href="#/emergency">بيانات الطوارئ</a>` : ''}
+    <div class="hr"></div>
+    <div class="alert info"><span class="ai">i</span><div><b>كيف يعمل الفحص؟</b><br>القراءة تُقارن بحدود «الإنذارات الحرجة». إن وُجدت قراءة حرجة يُرسل إنذار إلى مقدم الرعاية، وإلا فلا يُرسل شيء (شكل 23). الحدود المستخدمة هنا <b>تجريبية</b>؛ في النظام الحقيقي تُحدَّد حسب مرحلة الحمل والتاريخ الصحي لكل حالة.</div></div>
+    <div style="height:10px"></div>
+    <button class="btn ghost block" data-act="demoAlarm">تجربة قراءة حرجة (160/110)</button>
+  </div>`;
+}
+
+function reminders() {
+  const groups = [['موعد', 'المواعيد'], ['دواء', 'الأدوية والمكمّلات'], ['فحص', 'التحاليل والفحوصات']];
+  return header('التذكيرات', 'تضبط الحامل تذكيرات المواعيد والأدوية والفحوصات، ويُرسل إشعار حسب كل تذكير') + `<div class="wrap">
+    ${groups.map(([k, label]) => {
+      const items = S.rem.filter(r => r.type === k);
+      return `<h2 class="h2">${label}</h2><div class="card">${items.length ? items.map(r => `<div class="row"><div class="grow"><p class="t">${esc(r.title)}</p><p class="s">${esc(r.when)}</p></div>
+        <label class="sw"><input type="checkbox" ${r.on ? 'checked' : ''} data-act="tog" data-id="${r.id}" aria-label="تفعيل ${esc(r.title)}"><span></span></label></div>`).join('') : '<p class="tiny">لا عناصر.</p>'}</div>`;
+    }).join('')}
+    <h2 class="h2">إضافة تذكير</h2>
+    <form data-form="addRem"><div class="card">
+      <div class="field"><label for="rt">النوع</label><select id="rt"><option>موعد</option><option>دواء</option><option>فحص</option></select></div>
+      <div class="field"><label for="rn">العنوان</label><input class="input" id="rn" placeholder="مثال: تحليل دم"></div>
+      <div class="field" style="margin-bottom:0"><label for="rw">التوقيت</label><input class="input" id="rw" placeholder="مثال: 20 ديسمبر 10:00"></div>
+    </div><div style="height:10px"></div><button class="btn block" type="submit">إضافة</button></form>
+    <p class="tiny" style="margin-top:12px">الإشعارات نفسها غير مُنفّذة في هذا النموذج الثابت؛ التذكيرات تُحفظ في الجلسة فقط.</p>
+  </div>`;
+}
+
+function community() {
+  return header('المجتمع والدعم', 'منتديات ومجموعات دعم، ثم سؤال من الحامل، ثم إجابة من فريق متخصص') + `<div class="wrap">
+    <h2 class="h2" style="margin-top:0">مجموعات الدعم</h2>
+    <div class="pill-row">${['أمهات لأول مرة', 'حمل عالي الخطورة', 'بعد الولادة', 'تغذية الحمل'].map((g, i) => `<button class="chip ${i === 0 ? 'on' : ''}" data-act="grp">${g}</button>`).join('')}</div>
+    <h2 class="h2">الأسئلة</h2>
+    ${S.posts.slice().reverse().map(p => `<div class="list-q"><div style="display:flex;gap:8px;align-items:center;margin-bottom:4px"><span class="tag grey">${esc(p.who)}</span></div>
+      <p class="q">${esc(p.q)}</p>
+      ${p.ans ? `<div class="ans"><b style="font-size:11.5px">${esc(p.expert)}</b><br>${esc(p.ans)}</div>` : `<p class="tiny" style="margin-top:6px">بانتظار رد الفريق الطبي…</p>`}</div>`).join('')}
+    ${S.postPending ? `<div class="alert info"><span class="ai">✓</span><div>تم إرسال سؤالك إلى المنتدى. في النموذج يظهر الرد التجريبي تلقائيًا بعد لحظة.</div></div><div style="height:10px"></div>` : ''}
+    <h2 class="h2">اسألي سؤالك</h2>
+    <form data-form="ask"><div class="card"><div class="field" style="margin-bottom:0"><label for="q">سؤالك</label><textarea id="q" placeholder="اكتبي سؤالك…"></textarea></div></div>
+      <div style="height:10px"></div><button class="btn block" type="submit">نشر السؤال</button></form>
+    <p class="tiny" style="margin-top:12px">الردود في النموذج تجريبية ومكتوبة مسبقًا. المحتوى تعليمي عام ولا يغني عن استشارة الطبيب.</p>
+  </div>`;
+}
+
+function consult() {
+  if (S.consult === 'live') {
+    return header('استشارة عن بُعد', 'مكالمة تجريبية — لا يتم الاتصال بأي شخص') + `<div class="wrap">
+      <div class="video"><div><div class="cam">▷</div>مكالمة فيديو تجريبية<br><span style="font-size:11px;opacity:.75">د. منى — نساء وتوليد</span></div></div>
+      <div style="height:12px"></div>
+      <div class="card">
+        <div class="row"><span class="tag teal">مشاركة</span><div class="grow"><p class="t">مشاركة السجل الطبي مع الطبيب</p><p class="s">الضغط، الوزن، الأعراض، حركة الجنين</p></div><span class="tag grey">مفعّل</span></div>
+        <div class="row"><span class="tag">مواد</span><div class="grow"><p class="t">عرض مواد تعليمية أثناء المكالمة</p><p class="s">من مكتبة المحتوى</p></div><span class="tag grey">مفعّل</span></div>
+      </div>
+      <div style="height:12px"></div>
+      <button class="btn warn block" data-act="endCall">إنهاء الاستشارة</button>
+      <p class="tiny" style="margin-top:10px">بعد المكالمة يوثّق الطبيب ملاحظات الاستشارة من بوابة مقدم الرعاية (شكل 25).</p>
+    </div>`;
+  }
+  return header('استشارة عن بُعد', 'حجز استشارة فيديو أو صوت أو محادثة مع مقدم الرعاية') + `<div class="wrap">
+    <div class="card">
+      <p class="tiny" style="margin-bottom:8px">نوع الاستشارة</p>
+      <div class="pill-row">${['فيديو', 'صوت', 'محادثة'].map((c, i) => `<button class="chip ${i === 0 ? 'on' : ''}" data-act="ctype">${c}</button>`).join('')}</div>
+      <div class="hr"></div>
+      <p class="tiny" style="margin-bottom:8px">الموعد</p>
+      <div class="pill-row">${['اليوم 6:00 م', 'غدًا 11:00 ص', 'الخميس 5:00 م'].map((c, i) => `<button class="chip ${i === 0 ? 'on' : ''}" data-act="ctime">${c}</button>`).join('')}</div>
+    </div>
+    <div style="height:12px"></div>
+    <button class="btn block" data-act="startCall">بدء الاستشارة</button>
+    <h2 class="h2">رسائل مع مقدم الرعاية</h2>
+    <div class="card">
+      <div class="row"><span class="tag teal">طبيب</span><div class="grow"><p class="t">قراءاتك هذا الأسبوع مطمئنة. استمري على المكمّلات حسب الوصف.</p><p class="s">${fmtShort(daysAgo(3))}</p></div></div>
+      <div class="row"><span class="tag">أنت</span><div class="grow"><p class="t">عندي دوخة بسيطة الصبح.</p><p class="s">${fmtShort(daysAgo(2))}</p></div></div>
+      <form data-form="msg" style="margin-top:10px"><div class="field" style="margin-bottom:8px"><label for="m">رسالة جديدة</label><input class="input" id="m" placeholder="اكتبي رسالتك…"></div><button class="btn ghost block sm" type="submit">إرسال</button></form>
+    </div>
+    <p class="tiny" style="margin-top:12px">لا تُرسل الرسائل فعليًا — النموذج ثابت بدون خادم.</p>
+  </div>`;
+}
+
+function learn() {
+  const cards = [
+    ['تطور الجنين هذا الأسبوع', 'تحديث أسبوعي عن مرحلة النمو والعلامات المتوقعة، مع إمكانية ربطه بعمر الحمل المحسوب.'],
+    ['التغذية أثناء الحمل', 'إرشادات عامة عن الوجبات المتوازنة والسوائل، مع تخصيص حسب مرحلة الحمل (من توصيات المسح في التقرير).'],
+    ['المكمّلات والفيتامينات', 'تذكير بالمكمّلات الموصوفة من الطبيب، دون أي جرعات أو توصيات دوائية في النموذج.'],
+    ['الصحة النفسية والاسترخاء', 'تمارين تنفّس وتأمّل قصيرة، وتتبّع للحالة المزاجية.'],
+    ['تمارين وحمل آمن', 'مكتبة تمارين مناسبة لكل ثلث، مع تنبيه لمراجعة الطبيب قبل البدء.'],
+    ['أدوية آمنة في الحمل', 'معلومات عامة عن أهمية سؤال الطبيب أو الصيدلي قبل أي دواء.'],
+    ['تحضير الولادة', 'قائمة تحضير للحقيبة والمواعيد النهائية، وعلامات تستدعي التوجه للمستشفى.'],
+    ['الرضاعة والعناية بعد الولادة', 'محتوى تمهيدي عن الرضاعة والمتابعة بعد الولادة (ورد في ملخص التطبيق بالتقرير).']
+  ];
+  return header('المكتبة التعليمية', 'محتوى تعليمي مقسّم حسب المرحلة، وليس نصيحة طبية') + `<div class="wrap">
+    ${cards.map(([t, d]) => `<details class="card flat" style="margin-bottom:9px"><summary style="cursor:pointer;font-weight:700;font-size:13.5px">${t}</summary><p class="sub" style="margin-top:8px">${d}</p></details>`).join('')}
+    <div class="alert info" style="margin-top:12px"><span class="ai">i</span><div>هذا النموذج يعرض عناوين المحتوى فقط. النصوص الطبية الكاملة تُكتب وتراجع من الفريق الطبي في المنتج الحقيقي.</div></div>
+  </div>`;
+}
+
+function plan() {
+  const w = weekOf(S.edd), tri = triOf(w);
+  const items = [
+    ['زيارة متابعة حمل', 'مجدولة', true],
+    ['تحليل سكر الحمل', tri >= 2 ? 'مستحق هذا الثلث' : 'في الثلث الثاني', tri >= 2],
+    ['سونار', tri >= 2 ? 'مستحق' : 'حسب الجدول', tri >= 2],
+    ['مكمّلات موصوفة', 'يوميًا', true],
+    ['تسجيل الضغط', 'مرتين أسبوعيًا', true],
+    ['تمرين/مشي', 'حسب تحمّل الحالة', false]
+  ];
+  return header('خطة الرعاية', 'خطة شخصية تتحدّث حسب مرحلة الحمل والبيانات المسجّلة') + `<div class="wrap">
+    <div class="card pink"><p class="tiny">خطة الأسبوع ${w} — ${triName(w)}</p><p class="sub" style="margin-top:4px">بنود الخطة تجريبية وتعرض شكل الخطة لا محتواها الطبي.</p></div>
+    <div style="height:10px"></div>
+    <div class="card">${items.map(([t, s, on]) => `<div class="row"><span class="tag ${on ? 'teal' : 'grey'}">${on ? 'مفعّل' : 'لاحقًا'}</span><div class="grow"><p class="t">${t}</p><p class="s">${s}</p></div></div>`).join('')}</div>
+    <h2 class="h2">مستويات الوصول (من التقرير)</h2>
+    <div class="card" style="padding:10px">
+      <table class="tbl">
+        <thead><tr><th>الميزة</th><th>مجاني</th><th>مسجّل</th><th>متقدّم</th></tr></thead>
+        <tbody>
+          <tr><td>تتبّع الصحة والأعراض</td><td>أساسي</td><td>متقدّم</td><td>الكل</td></tr>
+          <tr><td>الاستشارات</td><td>محدود</td><td>مواعيد متعددة</td><td>غير محدود</td></tr>
+          <tr><td>خطط الرعاية</td><td>تذكيرات</td><td>خطط مع تتبّع</td><td>مخصّصة بالكامل</td></tr>
+          <tr><td>الأجهزة القابلة للارتداء</td><td>محدود</td><td>تكامل أوسع</td><td>مراقبة فورية</td></tr>
+          <tr><td>المحتوى التعليمي</td><td>أساسي</td><td>مكتبة موسّعة</td><td>حصري</td></tr>
+          <tr><td>الطوارئ</td><td>أساسي</td><td>وصول سريع</td><td>إدارة كاملة</td></tr>
+          <tr><td>المجتمع</td><td>منتديات</td><td>مجموعات متخصصة</td><td>دعم وإرشاد</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function emergency() {
+  return header('الطوارئ', 'بيانات التواصل والوصول السريع عند الحاجة') + `<div class="wrap">
+    <div class="card">
+      <div class="row"><span class="tag">طبيب</span><div class="grow"><p class="t">د. منى عبد الله — نساء وتوليد</p><p class="s">0100 000 0000 (تجريبي)</p></div><a class="btn ghost sm" href="tel:01000000000">اتصال</a></div>
+      <div class="row"><span class="tag">مستشفى</span><div class="grow"><p class="t">أقرب مستشفى — الجيزة</p><p class="s">بيانات تجريبية</p></div><a class="btn ghost sm" href="tel:123">اتصال</a></div>
+      <div class="row"><span class="tag">شخص</span><div class="grow"><p class="t">جهة اتصال للطوارئ</p><p class="s">0100 000 0001 (تجريبي)</p></div><a class="btn ghost sm" href="tel:01000000001">اتصال</a></div>
+    </div>
+    <div style="height:14px"></div>
+    <button class="btn warn block" data-act="sos">إرسال تنبيه طارئ</button>
+    ${S.sos ? `<div style="height:12px"></div><div class="alert warn"><span class="ai">!</span><div><b>تم إرسال تنبيه طارئ (تجريبي)</b><br>في النموذج لا يُرسل شيء فعليًا. في النظام الحقيقي يصل التنبيه لجهة الاتصال والمستشفى مع موقعك وسجلك.</div></div>` : ''}
+    <h2 class="h2">ملخص سريع</h2>
+    <div class="card"><div class="row"><span class="tag grey">حمل</span><div class="grow"><p class="t">الأسبوع ${weekOf(S.edd)} — ${triName(weekOf(S.edd))}</p><p class="s">موعد الولادة المتوقع ${fmtDate(S.edd)}</p></div></div>
+      <div class="row"><span class="tag grey">حالات</span><div class="grow"><p class="t">${esc(S.conditions.join('، '))}</p><p class="s">تظهر للطبيب في السجل</p></div></div></div>
+  </div>`;
+}
+
+function more() {
+  const links = [['/learn', 'المكتبة التعليمية', 'محتوى تعليمي حسب المرحلة'], ['/plan', 'خطة الرعاية', 'خطة شخصية ومستويات الوصول'], ['/alarms', 'الإنذارات', 'فحص القراءات الحرجة'], ['/consult', 'استشارة عن بُعد', 'فيديو أو صوت أو محادثة'], ['/emergency', 'الطوارئ', 'بيانات التواصل والتنبيه'], ['/map', 'خريطة النموذج', 'كل التدفقات في صفحة واحدة'], ['/doctor', 'بوابة مقدم الرعاية', 'قائمة المريضات والسجلات']];
+  return header('المزيد', '') + `<div class="wrap">
+    <div class="card">${links.map(([h, t, s]) => `<a class="row" href="#${h}" style="text-decoration:none;color:inherit"><div class="grow"><p class="t">${t}</p><p class="s">${s}</p></div><span style="color:#B9AEB8">‹</span></a>`).join('')}</div>
+    <h2 class="h2">حسابك</h2>
+    <div class="card"><div class="row"><span class="tag teal">حامل</span><div class="grow"><p class="t">${esc(S.name)}</p><p class="s">${esc(S.phone || 'بدون رقم — بيانات تجريبية')}</p></div></div>
+      <div class="row"><span class="tag grey">الحالة</span><div class="grow"><p class="t">${S.signedIn ? 'مسجّلة الدخول' : 'جلسة تجريبية'}</p><p class="s">البيانات في الذاكرة فقط</p></div></div></div>
+    <div style="height:12px"></div>
+    <button class="btn ghost block" data-act="reset">إعادة ضبط البيانات التجريبية</button>
+    <div style="height:10px"></div>
+    ${protoBanner(true)}
+  </div>`;
+}
+
+function sitemap() {
+  const flows = [
+    ['1', 'التسجيل وتسجيل الدخول', 'التعريف ← هل مسجّلة؟ ← اسم مستخدم وكلمة مرور ← بيانات أساسية ← دخول', '/register', 'شكل 18'],
+    ['2', 'تقدير موعد الولادة', 'موعد معروف / آخر دورة / تاريخ التلقيح / سونار ← تقدير ← حفظ', '/due-date', 'شكل 19'],
+    ['3', 'المتابعة والتسجيل', 'إدخال البيانات ← رسوم بيانية للتقدّم ← ملاحظات مخصّصة', '/track', 'شكل 20'],
+    ['4', 'المجتمع والدعم', 'منتديات ومجموعات ← سؤال ← إجابة من متخصصين', '/community', 'شكل 21'],
+    ['5', 'ضبط التذكيرات', 'مواعيد وأدوية وفحوصات ← إشعارات', '/reminders', 'شكل 22'],
+    ['6', 'الإنذارات', 'بيانات محدّثة ← فحص الحدود الحرجة ← إرسال إنذار أو لا', '/alarms', 'شكل 23'],
+    ['7', 'تسجيل الطبيب', 'دخول ← بيانات اعتماد ← تحقق ← مستندات ← صلاحية الوصول', '/doctor', 'شكل 24'],
+    ['8', 'الاستشارة عن بُعد', 'فيديو أو صوت ← مشاركة السجل ← توثيق الملاحظات', '/consult', 'شكل 25'],
+    ['9', 'متابعة المريضة', 'مراجعة السجل ← تحليل التقدّم ← تقرير', '/doctor/followup', 'شكل 26'],
+    ['10', 'مراجعة سجل المريضة', 'قائمة ← فلترة بالاسم/الموعد/الثلث ← ملف المريضة', '/doctor/patients', 'شكل 27']
+  ];
+  return header('خريطة النموذج', 'التدفقات العشرة كما وردت في التقرير، مع رابط مباشر لكل منها') + `<div class="wrap">
+    ${flows.map(([n, t, d, h, f]) => `<a href="#${h}" style="text-decoration:none;color:inherit"><div class="card flat" style="margin-bottom:9px;display:flex;gap:11px;align-items:flex-start">
+      <span class="tag" style="flex:0 0 auto">${n}</span>
+      <div style="flex:1"><p class="t" style="font-weight:800;margin:0;font-size:13.5px">${t}</p><p class="s" style="font-size:11.5px;color:var(--muted);margin:3px 0 0;line-height:1.6">${d}</p>
+      <p class="tiny" style="margin-top:4px">${f}</p></div><span style="color:#B9AEB8">‹</span></div></a>`).join('')}
+    <div class="alert info" style="margin-top:12px"><span class="ai">i</span><div>أرقام الأشكال تشير إلى مخططات التدفق في تقرير المشروع (صفحات 67–76)، حتى يمكن مقارنة النموذج بالتقرير مباشرة.</div></div>
+  </div>`;
+}
+/* ================= PROVIDER PORTAL ================= */
+const PATIENTS = [
+  { id: 1, name: 'سارة محمد', age: 29, week: 12, edd: daysAhead(193), risk: 'منخفض', cond: 'لا شيء', bp: [[110, 70], [118, 74], [121, 76]], sym: 'غثيان خفيف', adh: '92%', kicks: '10 حركات / 42 د', glu: '—', labs: ['صورة دم كاملة — طبيعية', 'فصيلة الدم — O+'] },
+  { id: 2, name: 'هبة عبد الرحمن', age: 34, week: 27, edd: daysAhead(88), risk: 'متوسط', cond: 'سكري حمل', bp: [[118, 76], [126, 82], [131, 85]], sym: 'إجهاد، عطش', adh: '78%', kicks: '10 حركات / 55 د', glu: '128 mg/dL بعد الأكل', labs: ['سكر صائم — 104', 'HbA1c — 5.9%'] },
+  { id: 3, name: 'منة الله سيد', age: 31, week: 33, edd: daysAhead(45), risk: 'مرتفع', cond: 'ارتفاع ضغط', bp: [[128, 84], [138, 88], [146, 94]], sym: 'صداع، تورم قدمين', adh: '85%', kicks: '10 حركات / 61 د', glu: '—', labs: ['بروتين بالبول — أثر', 'وظائف كلى — طبيعية'] },
+  { id: 4, name: 'أميرة فتحي', age: 26, week: 20, edd: daysAhead(140), risk: 'منخفض', cond: 'أنيميا', bp: [[106, 66], [110, 68], [112, 70]], sym: 'لا شيء', adh: '96%', kicks: '10 حركات / 38 د', glu: '—', labs: ['هيموجلوبين — 10.8'] },
+  { id: 5, name: 'ندى إبراهيم', age: 38, week: 36, edd: daysAhead(24), risk: 'مرتفع', cond: 'حمل سابق عالي الخطورة', bp: [[132, 86], [140, 90], [144, 92]], sym: 'انقباضات متكررة', adh: '70%', kicks: '10 حركات / 48 د', glu: '96 mg/dL صائم', labs: ['سونار — وضعية طبيعية', 'بروتين بالبول — سلبي'] }
+];
+const triOfWeek = w => (w < 14 ? 'الثلث الأول' : w < 28 ? 'الثلث الثاني' : 'الثلث الثالث');
+
+function docHeader(title, sub, back) {
+  return `<div class="wrap" style="padding-top:14px">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+      ${back ? `<a class="back" href="#${back}" aria-label="رجوع">›</a>` : ''}
+      <span class="tag teal">بوابة مقدم الرعاية</span><div style="flex:1"></div>
+      <a class="btn ghost sm" href="#/" style="text-decoration:none">واجهة الحامل</a>
+    </div>
+    <h1 class="h1">${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}</div>`;
+}
+
+function doctorLogin() {
+  const st = S.docStage;
+  let body = '';
+  if (st === 'login') {
+    body = `<div class="alert info"><span class="ai">؟</span><div><b>هل أنت مسجّل؟</b><br>الدخول للطبيب يبدأ بالتحقق من بيانات الاعتماد ثم المستندات قبل تفويض الوصول إلى بيانات المريضات.</div></div>
+      <div style="height:12px"></div>
+      <div class="btn-row"><button class="btn" data-act="docSignin">نعم — تسجيل الدخول</button><button class="btn ghost" data-act="docNew">لا — تسجيل جديد</button></div>`;
+  } else if (st === 'cred') {
+    body = `<form data-form="docCred"><div class="card">
+      <div class="field"><label for="dn">الاسم</label><input class="input" id="dn" value="د. منى عبد الله"></div>
+      <div class="field"><label for="ds">التخصص</label><select id="ds"><option>نساء وتوليد</option><option>طب أسرة</option><option>تمريض</option><option>تغذية</option></select></div>
+      <div class="field"><label for="dl">رقم الترخيص / ترخيص مزاولة</label><input class="input" id="dl" placeholder="مثال: 12345" value=""></div>
+      <div class="field" style="margin-bottom:0"><label for="de">البريد المهني</label><input class="input" id="de" type="email" placeholder="name@hospital.eg"></div>
+    </div><div style="height:12px"></div><button class="btn block" type="submit">إرسال بيانات الاعتماد</button></form>`;
+  } else if (st === 'verify') {
+    body = `<div class="card"><p class="sub">جارٍ التحقق من بيانات الاعتماد…</p><div class="hr"></div>
+      <div class="row"><span class="tag teal">✓</span><div class="grow"><p class="t">تم التحقق من بيانات الاعتماد</p><p class="s">محاكاة — لا يوجد تحقق فعلي</p></div></div></div>
+      <div style="height:12px"></div><button class="btn block" data-act="docVerifyNext">متابعة إلى مراجعة المستندات</button>`;
+  } else if (st === 'papers') {
+    body = `<div class="card"><p class="sub">مراجعة المستندات المطلوبة (ترخيص مزاولة المهنة، بطاقة النقابة).</p>
+      <div class="alert info" style="margin-top:10px"><span class="ai">؟</span><div><b>هل الأوراق مكتملة؟</b></div></div></div>
+      <div style="height:12px"></div>
+      <div class="btn-row"><button class="btn" data-act="docPapers" data-v="yes">نعم، مكتملة</button><button class="btn ghost" data-act="docPapers" data-v="no">لا، ناقصة</button></div>`;
+  } else if (st === 'denied') {
+    body = `<div class="alert warn"><span class="ai">✕</span><div><b>لا يمكن استكمال التسجيل</b><br>المستندات غير مكتملة. في النظام الحقيقي يُعاد التقديم بعد استكمال الأوراق، ولا يُمنح الوصول إلى بيانات المريضات.</div></div>
+      <div style="height:12px"></div><button class="btn ghost block" data-act="docReset">البدء من جديد</button>`;
+  } else if (st === 'reg') {
+    body = `<form data-form="docReg"><div class="card">
+      <p class="tiny" style="margin-bottom:10px">تم قبول الأوراق — أنشئ اسم مستخدم وكلمة مرور.</p>
+      <div class="field"><label for="du">اسم المستخدم</label><input class="input" id="du" value="dr.mona"></div>
+      <div class="field" style="margin-bottom:0"><label for="dp">كلمة المرور</label><input class="input" id="dp" type="password" placeholder="••••••••"></div>
+    </div><div style="height:12px"></div><button class="btn block" type="submit">إنشاء الحساب</button></form>`;
+  } else if (st === 'signin') {
+    body = `<form data-form="docSignin2"><div class="card">
+      <div class="field"><label for="su">البريد المهني</label><input class="input" id="su" placeholder="name@hospital.eg"></div>
+      <div class="field" style="margin-bottom:0"><label for="sp">كلمة المرور</label><input class="input" id="sp" type="password" placeholder="••••••••"></div>
+    </div><div style="height:12px"></div><button class="btn block" type="submit">تسجيل الدخول</button></form>`;
+  } else {
+    body = `<div class="alert ok"><span class="ai">✓</span><div><b>تم التوثيق والتصريح بالوصول</b><br>تم منح الطبيب صلاحية الوصول إلى بيانات المريضات المتابعات له.</div></div>
+      <div style="height:12px"></div><a class="btn block" href="#/doctor/patients">قائمة المريضات</a>`;
+  }
+  return docHeader('دخول مقدم الرعاية', 'التسجيل والتحقق قبل الوصول إلى بيانات المريضات') + `<div class="wrap">${body}
+    <div class="hr"></div><p class="tiny">هذا المسار مأخوذ من مخطط «تسجيل الطبيب» في التقرير (شكل 24)، ويشمل فرع رفض التسجيل عند نقص المستندات.</p></div>`;
+}
+
+function doctorPatients() {
+  let list = PATIENTS.slice();
+  if (S.filterQ.trim()) list = list.filter(p => p.name.includes(S.filterQ.trim()));
+  if (S.filterTri !== 'الكل') list = list.filter(p => triOfWeek(p.week) === S.filterTri);
+  list.sort((a, b) => (S.sortBy === 'edd' ? a.edd.localeCompare(b.edd) : b.week - a.week));
+  return docHeader('قائمة المريضات', 'فلترة بالاسم أو موعد الولادة أو الثلث') + `<div class="wrap">
+    <div class="card">
+      <div class="field"><label for="fq">بحث بالاسم</label><input class="input" id="fq" placeholder="اكتبي اسمًا…" value="${esc(S.filterQ)}" data-act="fq"></div>
+      <p class="tiny" style="margin-bottom:6px">الثلث</p>
+      <div class="pill-row" style="margin-bottom:10px">${['الكل', 'الثلث الأول', 'الثلث الثاني', 'الثلث الثالث'].map(t => `<button class="chip ${S.filterTri === t ? 'on' : ''}" data-act="ftri" data-v="${t}">${t}</button>`).join('')}</div>
+      <p class="tiny" style="margin-bottom:6px">الترتيب</p>
+      <div class="pill-row">${[['edd', 'الأقرب موعدًا'], ['week', 'الأكبر عمرًا']].map(([k, l]) => `<button class="chip ${S.sortBy === k ? 'on' : ''}" data-act="sort" data-v="${k}">${l}</button>`).join('')}</div>
+    </div>
+    <h2 class="h2">النتائج (${list.length})</h2>
+    ${list.map(p => `<a href="#/doctor/patient" style="text-decoration:none;color:inherit"><div class="card flat" style="margin-bottom:9px" data-act="openPatient" data-v="${p.id}">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+        <span class="tag ${p.risk === 'مرتفع' ? 'warn' : p.risk === 'متوسط' ? '' : 'teal'}">خطورة ${p.risk}</span>
+        <div style="flex:1"></div><span class="tiny">${p.week} أسبوع</span>
+      </div>
+      <p class="t" style="font-weight:800;margin:0;font-size:14px">${esc(p.name)}</p>
+      <p class="s" style="font-size:11.5px;color:var(--muted);margin:3px 0 0">${p.age} سنة · ${triOfWeek(p.week)} · موعد الولادة ${fmtShort(p.edd)}</p>
+      <p class="s" style="font-size:11.5px;color:var(--muted);margin:2px 0 0">${esc(p.cond)} · آخر ضغط ${p.bp[p.bp.length - 1][0]}/${p.bp[p.bp.length - 1][1]}</p>
+    </div></a>`).join('') || '<p class="tiny">لا نتائج مطابقة.</p>'}
+  </div>`;
+}
+
+function doctorPatient() {
+  const p = PATIENTS.find(x => x.id === (S.openPatient || 1)) || PATIENTS[0];
+  const sys = p.bp.map((b, i) => ({ date: daysAgo((p.bp.length - i) * 12), v: b[0] }));
+  const dia = p.bp.map((b, i) => ({ date: daysAgo((p.bp.length - i) * 12), v: b[1] }));
+  return docHeader('ملف المريضة', 'السجل والقراءات والخطة', '/doctor/patients') + `<div class="wrap">
+    <div class="card ${p.risk === 'مرتفع' ? 'pink' : ''}">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span class="tag ${p.risk === 'مرتفع' ? 'warn' : 'teal'}">خطورة ${p.risk}</span><div style="flex:1"></div><span class="tiny">${p.week} أسبوع · ${triOfWeek(p.week)}</span></div>
+      <p class="h1" style="font-size:19px;margin:0">${esc(p.name)}</p>
+      <p class="sub" style="font-size:12px">${p.age} سنة · ${esc(p.cond)} · موعد الولادة ${fmtDate(p.edd)}</p>
+    </div>
+    ${p.risk === 'مرتفع' ? `<div style="height:9px"></div><div class="alert warn"><span class="ai">!</span><div><b>تنبيه: قراءات ضغط مرتفعة متكررة</b><br>هذه الحالة تظهر في قائمة تنبيهات العيادة. (مثال تجريبي)</div></div>` : ''}
+    <h2 class="h2">ضغط الدم</h2>
+    <div class="card">${chart([{ pts: sys, color: '#C24E79' }, { pts: dia, color: '#2F7E75' }])}
+      <div class="legend"><span><i style="background:#C24E79"></i>انقباضي</span><span><i style="background:#2F7E75"></i>انبساطي</span></div></div>
+    <h2 class="h2">ملخص المتابعة</h2>
+    <div class="card">
+      <div class="row"><span class="tag grey">أعراض</span><div class="grow"><p class="t">${esc(p.sym)}</p><p class="s">آخر تسجيل من المريضة</p></div></div>
+      <div class="row"><span class="tag grey">التزام</span><div class="grow"><p class="t">الأدوية والمكمّلات: ${p.adh}</p><p class="s">نسبة التذكيرات المكتملة (تجريبي)</p></div></div>
+      <div class="row"><span class="tag grey">حركة</span><div class="grow"><p class="t">${p.kicks}</p><p class="s">آخر جلسة عدّ</p></div></div>
+      <div class="row"><span class="tag grey">سكر</span><div class="grow"><p class="t">${p.glu}</p><p class="s">آخر قراءة مسجّلة</p></div></div>
+      <div class="row"><span class="tag grey">انقباضات</span><div class="grow"><p class="t">${p.week >= 33 ? 'مسجّلة — تُراجع' : 'لا يوجد'}</p><p class="s">حسب عمر الحمل</p></div></div>
+    </div>
+    <h2 class="h2">التحاليل</h2>
+    <div class="card">${p.labs.map(l => `<div class="row"><span class="tag teal">ملف</span><div class="grow"><p class="t">${esc(l)}</p><p class="s">مرفوعة من المريضة (تجريبي)</p></div></div>`).join('')}</div>
+    <h2 class="h2">الإجراءات</h2>
+    <div class="btn-row"><a class="btn ghost" href="#/doctor/consult">استشارة</a><a class="btn ghost" href="#/doctor/followup">متابعة وتقرير</a></div>
+    <div style="height:10px"></div><p class="tiny">كل البيانات هنا تجريبية ومكتوبة يدويًا لعرض شكل السجل.</p>
+  </div>`;
+}
+
+function doctorConsult() {
+  const p = PATIENTS.find(x => x.id === (S.openPatient || 1)) || PATIENTS[0];
+  return docHeader('الاستشارة', 'مكالمة، مشاركة السجل، ثم توثيق الملاحظات', '/doctor/patients') + `<div class="wrap">
+    <div class="video"><div><div class="cam">▷</div>${esc(p.name)}<br><span style="font-size:11px;opacity:.75">مكالمة فيديو تجريبية — لا يتم اتصال حقيقي</span></div></div>
+    <div style="height:10px"></div>
+    <div class="btn-row"><button class="btn ghost sm" data-act="noop">صوت</button><button class="btn ghost sm" data-act="noop">مشاركة الشاشة</button><button class="btn ghost sm" data-act="noop">السجل</button></div>
+    <h2 class="h2">ملاحظات الاستشارة</h2>
+    <form data-form="note"><div class="card"><div class="field" style="margin-bottom:0"><label for="nt">تُحفظ في سجل المريضة</label><textarea id="nt" placeholder="الشكوى، القياسات، الخطة…">${esc(S.note)}</textarea></div></div>
+      <div style="height:10px"></div><button class="btn block" type="submit">حفظ الملاحظات</button></form>
+    ${S.note ? `<div style="height:12px"></div><div class="alert ok"><span class="ai">✓</span><div><b>تم حفظ ملاحظات الاستشارة</b><br>أُضيفت إلى سجل ${esc(p.name)} (في الجلسة الحالية).</div></div>` : ''}
+  </div>`;
+}
+
+function doctorFollowup() {
+  const p = PATIENTS.find(x => x.id === (S.openPatient || 1)) || PATIENTS[0];
+  const trend = p.bp[p.bp.length - 1][0] - p.bp[0][0];
+  return docHeader('متابعة المريضة', 'مراجعة السجل، تحليل التقدّم، إنشاء تقرير', '/doctor/patients') + `<div class="wrap">
+    <div class="card"><p class="tiny">1 — مراجعة السجل</p><p class="t" style="font-weight:800;margin:2px 0">${esc(p.name)} · ${p.week} أسبوع</p>
+      <p class="s" style="font-size:12px;color:var(--muted)">${esc(p.cond)} · ${p.bp.length} قراءات ضغط مسجّلة · التزام ${p.adh}</p></div>
+    <div style="height:9px"></div>
+    <div class="card"><p class="tiny" style="margin-bottom:8px">2 — تحليل التقدّم</p>
+      ${chart([{ pts: p.bp.map((b, i) => ({ date: daysAgo((p.bp.length - i) * 12), v: b[0] })), color: '#C24E79' }])}
+      <div class="hr"></div>
+      <p class="sub" style="font-size:12.5px">تغيّر الضغط الانقباضي خلال الفترة: ${trend > 0 ? '+' : ''}${trend} مم زئبق. ${trend >= 8 ? 'اتجاه صاعد يستدعي مراجعة الخطة.' : 'اتجاه مستقر.'}</p>
+      <p class="tiny" style="margin-top:6px">التحليل هنا حساب بسيط على البيانات التجريبية، وليس تقييمًا سريريًا.</p></div>
+    <div style="height:9px"></div>
+    <button class="btn block" data-act="makeReport">3 — إنشاء تقرير التقدّم</button>
+    ${S.report ? `<div style="height:12px"></div><div class="card teal">
+      <p class="tiny">تقرير تقدّم — تجريبي</p>
+      <p class="t" style="font-weight:800;margin:2px 0">${esc(p.name)}</p>
+      <p class="sub" style="font-size:12px">العمر: ${p.age} · عمر الحمل: ${p.week} أسبوع · موعد الولادة: ${fmtDate(p.edd)}</p>
+      <div class="hr"></div>
+      <table class="tbl"><tbody>
+        <tr><td>الضغط</td><td>${p.bp.map(b => b[0] + '/' + b[1]).join(' ← ')}</td></tr>
+        <tr><td>الأعراض</td><td>${esc(p.sym)}</td></tr>
+        <tr><td>الالتزام</td><td>${p.adh}</td></tr>
+        <tr><td>حركة الجنين</td><td>${p.kicks}</td></tr>
+        <tr><td>سكر الدم</td><td>${p.glu}</td></tr>
+        <tr><td>الملاحظة</td><td>${S.note ? esc(S.note) : 'لا ملاحظات مسجّلة'}</td></tr>
+      </tbody></table>
+      <div class="hr"></div>
+      <p class="tiny">أُنشئ في ${fmtDate(iso(TODAY))} · نموذج أولي</p>
+    </div>` : ''}
+  </div>`;
+}
+/* ================= ACTIONS ================= */
+function rerender() { render(); }
+const A = {
+  newAccount() { S.regStep = 3; rerender(); },
+  cond(el) {
+    const v = el.dataset.v;
+    if (v === 'لا شيء') S.conditions = ['لا شيء'];
+    else {
+      S.conditions = S.conditions.filter(c => c !== 'لا شيء');
+      if (S.conditions.includes(v)) S.conditions = S.conditions.filter(c => c !== v);
+      else S.conditions.push(v);
+      if (!S.conditions.length) S.conditions = ['لا شيء'];
+    }
+    rerender();
+  },
+  dd(el) { S.ddBranch = el.dataset.v; S.ddResult = false; rerender(); },
+  tab(el) { S.tab = el.dataset.v; rerender(); },
+  sym(el) { el.classList.toggle('on'); },
+  sev(el) { S.sev = el.dataset.v; [...el.parentNode.children].forEach(c => c.classList.remove('on')); el.classList.add('on'); },
+  saveSym() {
+    const items = [...document.querySelectorAll('#symRow .chip.on')].map(c => c.dataset.v);
+    if (!items.length) return;
+    S.symptoms.push({ date: iso(TODAY), items, sev: S.sev || 'خفيف' });
+    rerender();
+  },
+  kick() {
+    S.kickCount = (S.kickCount || 0) + 1;
+    if (!S.kickStart) S.kickStart = Date.now();
+    S.kickMins = Math.max(1, Math.round((Date.now() - S.kickStart) / 60000));
+    const n = document.getElementById('kickNum'), m = document.getElementById('kickMins');
+    if (n) n.textContent = S.kickCount;
+    if (m) m.textContent = S.kickMins;
+  },
+  kickSave() {
+    if (!S.kickCount) return;
+    S.kickSessions.push({ date: iso(TODAY), count: S.kickCount, mins: S.kickMins || 1 });
+    S.kickCount = 0; S.kickStart = null; S.kickMins = 0; rerender();
+  },
+  kickReset() { S.kickCount = 0; S.kickStart = null; S.kickMins = 0; rerender(); },
+  cont() {
+    if (!S.contStart) { S.contStart = Date.now(); }
+    else {
+      const dur = Math.max(1, Math.round((Date.now() - S.contStart) / 1000));
+      S.contStart = null; S.contLast = dur;
+      const d = new Date();
+      S.contractions.push({ date: iso(TODAY), dur, time: d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0') });
+    }
+    rerender();
+  },
+  tog(el) { const r = S.rem.find(x => x.id === +el.dataset.id); if (r) r.on = el.checked; },
+  grp(el) { [...el.parentNode.children].forEach(c => c.classList.remove('on')); el.classList.add('on'); },
+  ctype(el) { [...el.parentNode.children].forEach(c => c.classList.remove('on')); el.classList.add('on'); },
+  ctime(el) { [...el.parentNode.children].forEach(c => c.classList.remove('on')); el.classList.add('on'); },
+  startCall() { S.consult = 'live'; rerender(); },
+  endCall() { S.consult = 'done'; rerender(); },
+  sos() { S.sos = true; rerender(); },
+  reset() { location.reload(); },
+  demoAlarm() {
+    S.alert = { title: 'قراءة ضغط حرجة', msg: 'الضغط 160/110 يتجاوز حدود الإنذار التجريبية. تم إرسال تنبيه إلى مقدم الرعاية، مع إرشاد بالتواصل مع العيادة أو أقرب مستشفى.', date: iso(TODAY) };
+    rerender();
+  },
+  noop() { },
+  openPatient(el) { S.openPatient = +el.dataset.v; },
+  ftri(el) { S.filterTri = el.dataset.v; rerender(); },
+  sort(el) { S.sortBy = el.dataset.v; rerender(); },
+  docSignin() { S.docStage = 'signin'; rerender(); },
+  docNew() { S.docStage = 'cred'; rerender(); },
+  docVerifyNext() { S.docStage = 'papers'; rerender(); },
+  docPapers(el) { S.docStage = el.dataset.v === 'yes' ? 'reg' : 'denied'; rerender(); },
+  docReset() { S.docStage = 'login'; rerender(); },
+  makeReport() { S.report = true; rerender(); }
+};
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-act]');
+  if (!a) return;
+  const fn = A[a.dataset.act];
+  if (fn) { e.preventDefault(); fn(a, e); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'fq') {
+    S.filterQ = e.target.value;
+    render();
+    const f2 = document.getElementById('fq');
+    if (f2) { f2.focus(); try { f2.setSelectionRange(f2.value.length, f2.value.length); } catch (_) { } }
+  }
+});
+
+const F = {
+  reg1(f) { S.phone = f.querySelector('#ph').value.trim(); S.regStep = 2; rerender(); },
+  reg3(f) { S.username = f.querySelector('#un').value.trim(); S.regStep = 4; rerender(); },
+  reg4(f) {
+    S.name = f.querySelector('#nm').value.trim() || 'سارة محمد';
+    S.age = +f.querySelector('#ag').value || 29;
+    S.lmp = f.querySelector('#lm').value || S.lmp;
+    S.edd = eddFromLmp(S.lmp);
+    S.signedIn = true; S.regStep = 1;
+    go('/due-date');
+  },
+  signin(f) { S.phone = f.querySelector('#sph').value.trim() || S.phone; S.signedIn = true; go('/home'); },
+  ddKnown(f) { S.edd = f.querySelector('#eddIn').value || S.edd; S.ddResult = true; rerender(); },
+  ddLmp(f) { S.lmp = f.querySelector('#lmpIn').value || S.lmp; S.edd = eddFromLmp(S.lmp); S.ddResult = true; rerender(); },
+  ddCon(f) { S.edd = eddFromConception(f.querySelector('#conIn').value); S.ddResult = true; rerender(); },
+  ddUs(f) { S.edd = eddFromGa(+f.querySelector('#uw').value || 12, +f.querySelector('#ud').value || 0); S.ddResult = true; rerender(); },
+  vitals(f) {
+    const sys = +f.querySelector('#sys').value, dia = +f.querySelector('#dia').value;
+    const hr = +f.querySelector('#hr').value, wt = parseFloat(f.querySelector('#wt').value);
+    if (sys && dia) S.bp.push({ date: iso(TODAY), sys, dia });
+    if (hr) S.hr.push({ date: iso(TODAY), v: hr });
+    if (wt) S.weight.push({ date: iso(TODAY), v: wt });
+    if ((sys && sys >= 140) || (dia && dia >= 90)) {
+      S.alert = { title: 'قراءة ضغط تتجاوز حدود الإنذار', msg: 'القراءة ' + sys + '/' + dia + ' تتجاوز الحد التجريبي. تم إرسال تنبيه إلى مقدم الرعاية، مع إرشاد بالتواصل مع العيادة.', date: iso(TODAY) };
+    }
+    rerender();
+  },
+  glu(f) { const v = +f.querySelector('#gv').value; if (v) S.glucose.push({ date: iso(TODAY), v }); rerender(); },
+  alarmCheck(f) {
+    const sys = +f.querySelector('#asys').value, dia = +f.querySelector('#adia').value;
+    const sym = f.querySelector('#asym').value;
+    S.alarmsChecked = true;
+    if ((sys && sys >= 140) || (dia && dia >= 90)) {
+      S.bp.push({ date: iso(TODAY), sys: sys || 0, dia: dia || 0 });
+      S.alert = { title: 'إنذار: قراءة حرجة', msg: sys + '/' + dia + (sym !== 'لا شيء' ? ' مع ' + sym : '') + ' — تجاوزت حدود الإنذار التجريبية. أُرسل تنبيه إلى مقدم الرعاية، وأُضيفت القراءة إلى سجلك.', date: iso(TODAY) };
+    } else {
+      S.alert = { title: 'لا توجد قراءات حرجة', msg: (sys || '—') + '/' + (dia || '—') + ' داخل النطاق التجريبي. لا يُرسل إنذار، وتُسجَّل القراءة فقط.', date: iso(TODAY), ok: true };
+    }
+    rerender();
+  },
+  addRem(f) {
+    const t = f.querySelector('#rt').value, n = f.querySelector('#rn').value.trim(), w = f.querySelector('#rw').value.trim();
+    if (n) S.rem.push({ id: Date.now(), type: t, title: n, when: w || 'بدون توقيت', on: true });
+    rerender();
+  },
+  ask(f) {
+    const q = f.querySelector('#q').value.trim();
+    if (!q) return;
+    S.posts.push({ id: Date.now(), q, who: 'أنت', ans: '', expert: '' });
+    S.postPending = true; rerender();
+    setTimeout(() => {
+      const p = S.posts[S.posts.length - 1];
+      p.expert = 'فريق طبي — رد تعليمي عام (تجريبي)';
+      p.ans = 'شكرًا لسؤالك. سؤال من هذا النوع يُناقش مع طبيبك في الزيارة القادمة. في النموذج، هذا رد تجريبي مكتوب مسبقًا وليس استشارة طبية.';
+      S.postPending = false; render();
+    }, 1200);
+  },
+  msg(f) { f.querySelector('#m').value = ''; },
+  docCred(f) { S.docStage = 'verify'; rerender(); },
+  docReg(f) { S.docStage = 'authed'; rerender(); },
+  docSignin2(f) { S.docStage = 'authed'; rerender(); },
+  note(f) { S.note = f.querySelector('#nt').value.trim(); S.report = null; rerender(); }
+};
+document.addEventListener('submit', e => {
+  const f = e.target.closest('form[data-form]');
+  if (!f) return;
+  e.preventDefault();
+  const fn = F[f.dataset.form];
+  if (fn) fn(f, e);
+});
+
+render();
+</script>
+</body>
+</html>
